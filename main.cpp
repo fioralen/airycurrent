@@ -29,6 +29,21 @@ void triangular_number() {
     (void)tri;
 }
 
+void sum_range() {
+    int acc = 0;
+    for (int i = 10; i <= 20; ++i) acc += i;
+    (void)acc;
+}
+
+void parity_count() {
+    int evens = 0, odds = 0;
+    for (int i = 1; i <= 20; ++i) {
+        if (i % 2 == 0) evens += 1; else odds += 1;
+    }
+    (void)evens;
+    (void)odds;
+}
+
 extern "C" int verdant_vale();
 extern "C" void gentle_bridge();
 extern "C" void radiant_grove();
@@ -40,9 +55,12 @@ int main() {
     center_digit();
     double_value();
     triangular_number();
+    sum_range();
+    parity_count();
     gentle_bridge();
     radiant_grove();
     bright_vale();
     noble_canyon();
+    return verdant_vale();
     return verdant_vale();
 }
