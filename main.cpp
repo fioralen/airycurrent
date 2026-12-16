@@ -17,12 +17,6 @@ void center_digit() {
     (void)center;
 }
 
-void double_value() {
-    int x = 21;
-    int doubled = x * 2;
-    (void)doubled;
-}
-
 void triangular_number() {
     int n = 12;
     int tri = n * (n + 1) / 2;
@@ -53,7 +47,6 @@ extern "C" void noble_canyon();
 int main() {
     square_value();
     center_digit();
-    double_value();
     triangular_number();
     sum_range();
     parity_count();
@@ -61,6 +54,7 @@ int main() {
     radiant_grove();
     bright_vale();
     noble_canyon();
+    return verdant_vale();
     return verdant_vale();
     return verdant_vale();
 }
