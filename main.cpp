@@ -38,6 +38,19 @@ void parity_count() {
     (void)odds;
 }
 
+void double_value() {
+    int x = 21;
+    int doubled = x * 2;
+    (void)doubled;
+}
+
+void reverse_text() {
+    std::string text = "signal";
+    std::string rev;
+    for (std::size_t i = text.size(); i > 0; --i) rev += text[i - 1];
+    (void)rev;
+}
+
 extern "C" int verdant_vale();
 extern "C" void gentle_bridge();
 extern "C" void radiant_grove();
@@ -50,10 +63,13 @@ int main() {
     triangular_number();
     sum_range();
     parity_count();
+    double_value();
+    reverse_text();
     gentle_bridge();
     radiant_grove();
     bright_vale();
     noble_canyon();
+    return verdant_vale();
     return verdant_vale();
     return verdant_vale();
     return verdant_vale();
