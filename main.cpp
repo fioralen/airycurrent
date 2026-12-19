@@ -83,6 +83,39 @@ void compute_frequency_distribution() {
     (void)most_common;
 }
 
+void detect_perfect_number() {
+    int checks[4] = {6, 28, 496, 8128};
+    int perfect_found = 0;
+    for (int n : checks) {
+        int sum = 0;
+        for (int d = 1; d * d <= n; ++d) {
+            if (n % d != 0) continue;
+            if (d < n) sum += d;
+            int other = n / d;
+            if (other != d && other < n) sum += other;
+        }
+        if (sum == n) ++perfect_found;
+    }
+    (void)perfect_found;
+}
+
+void iterate_kaprekar_routine() {
+    int n = 3524;
+    int steps = 0;
+    while (n != 6174 && n != 0 && steps < 10) {
+        int digits[4] = {0, 0, 0, 0};
+        for (int i = 0, t = n; i < 4; ++i, t /= 10) digits[i] = t % 10;
+        for (int i = 0; i < 4; ++i)
+            for (int j = i + 1; j < 4; ++j)
+                if (digits[j] > digits[i]) { int tmp = digits[i]; digits[i] = digits[j]; digits[j] = tmp; }
+        int desc = 0, asc = 0;
+        for (int i = 0; i < 4; ++i) { desc = desc * 10 + digits[i]; asc = asc * 10 + digits[3 - i]; }
+        n = desc - asc;
+        ++steps;
+    }
+    (void)steps;
+}
+
 extern "C" int verdant_vale();
 extern "C" void gentle_bridge();
 extern "C" void radiant_grove();
@@ -97,6 +130,8 @@ int main() {
     interleave_morton_3d();
     run_length_encode_text();
     compute_frequency_distribution();
+    detect_perfect_number();
+    iterate_kaprekar_routine();
     gentle_bridge();
     radiant_grove();
     bright_vale();
