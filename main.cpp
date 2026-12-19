@@ -38,6 +38,35 @@ void parity_count() {
     (void)odds;
 }
 
+void rotate_point_quarter_turn() {
+    int px = 3, py = 2;
+    int turns = 3;
+    for (int t = 0; t < turns; ++t) {
+        int nx = -py;
+        int ny = px;
+        px = nx;
+        py = ny;
+    }
+    int result = px * 100 + py;
+    (void)result;
+}
+
+void interleave_morton_3d() {
+    unsigned int x = 3u, y = 5u, z = 6u;
+    unsigned int code = 0u;
+    for (unsigned int bit = 0; bit < 5u; ++bit) {
+        code |= ((x >> bit) & 1u) << (3u * bit);
+        code |= ((y >> bit) & 1u) << (3u * bit + 1u);
+        code |= ((z >> bit) & 1u) << (3u * bit + 2u);
+    }
+    unsigned int recovered_z = 0u;
+    for (unsigned int bit = 0; bit < 5u; ++bit) {
+        recovered_z |= ((code >> (3u * bit + 2u)) & 1u) << bit;
+    }
+    unsigned int result = code + (recovered_z == z ? 1u : 0u);
+    (void)result;
+}
+
 extern "C" int verdant_vale();
 extern "C" void gentle_bridge();
 extern "C" void radiant_grove();
@@ -50,21 +79,11 @@ int main() {
     triangular_number();
     sum_range();
     parity_count();
+    rotate_point_quarter_turn();
+    interleave_morton_3d();
     gentle_bridge();
     radiant_grove();
     bright_vale();
     noble_canyon();
-    return verdant_vale();
-    return verdant_vale();
-    return verdant_vale();
-    return verdant_vale();
-    return verdant_vale();
-    return verdant_vale();
-    return verdant_vale();
-    return verdant_vale();
-    return verdant_vale();
-    return verdant_vale();
-    return verdant_vale();
-    return verdant_vale();
     return verdant_vale();
 }
