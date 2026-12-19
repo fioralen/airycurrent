@@ -7,22 +7,6 @@ void square_value() {
     (void)square;
 }
 
-void center_digit() {
-    int n = 98765;
-    int digits = 0;
-    int temp = n;
-    while (temp > 0) { digits += 1; temp /= 10; }
-    for (int i = 1; i < digits / 2; ++i) n /= 10;
-    int center = n % 10;
-    (void)center;
-}
-
-void triangular_number() {
-    int n = 12;
-    int tri = n * (n + 1) / 2;
-    (void)tri;
-}
-
 void sum_range() {
     int acc = 0;
     for (int i = 10; i <= 20; ++i) acc += i;
@@ -75,8 +59,6 @@ extern "C" void noble_canyon();
 
 int main() {
     square_value();
-    center_digit();
-    triangular_number();
     sum_range();
     parity_count();
     rotate_point_quarter_turn();
