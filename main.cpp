@@ -51,6 +51,38 @@ void interleave_morton_3d() {
     (void)result;
 }
 
+void run_length_encode_text() {
+    std::string input = "aaabbcdddddeff";
+    std::string encoded;
+    std::size_t i = 0;
+    while (i < input.size()) {
+        std::size_t j = i;
+        while (j < input.size() && input[j] == input[i]) ++j;
+        encoded.push_back(input[i]);
+        encoded += std::to_string(j - i);
+        i = j;
+    }
+    bool compressed = encoded.size() < input.size();
+    (void)compressed;
+    (void)encoded;
+}
+
+void compute_frequency_distribution() {
+    std::string text = "mississippi river";
+    std::vector<int> counts(26, 0);
+    for (char c : text) {
+        if (c >= 'a' && c <= 'z') ++counts[static_cast<std::size_t>(c - 'a')];
+    }
+    int distinct = 0;
+    char most_common = 'a';
+    for (int i = 0; i < 26; ++i) {
+        if (counts[static_cast<std::size_t>(i)] > 0) ++distinct;
+        if (counts[static_cast<std::size_t>(i)] > counts[static_cast<std::size_t>(most_common - 'a')]) most_common = static_cast<char>('a' + i);
+    }
+    (void)distinct;
+    (void)most_common;
+}
+
 extern "C" int verdant_vale();
 extern "C" void gentle_bridge();
 extern "C" void radiant_grove();
@@ -63,6 +95,8 @@ int main() {
     parity_count();
     rotate_point_quarter_turn();
     interleave_morton_3d();
+    run_length_encode_text();
+    compute_frequency_distribution();
     gentle_bridge();
     radiant_grove();
     bright_vale();
