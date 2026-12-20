@@ -51,22 +51,6 @@ void interleave_morton_3d() {
     (void)result;
 }
 
-void run_length_encode_text() {
-    std::string input = "aaabbcdddddeff";
-    std::string encoded;
-    std::size_t i = 0;
-    while (i < input.size()) {
-        std::size_t j = i;
-        while (j < input.size() && input[j] == input[i]) ++j;
-        encoded.push_back(input[i]);
-        encoded += std::to_string(j - i);
-        i = j;
-    }
-    bool compressed = encoded.size() < input.size();
-    (void)compressed;
-    (void)encoded;
-}
-
 void compute_frequency_distribution() {
     std::string text = "mississippi river";
     std::vector<int> counts(26, 0);
@@ -99,23 +83,6 @@ void detect_perfect_number() {
     (void)perfect_found;
 }
 
-void iterate_kaprekar_routine() {
-    int n = 3524;
-    int steps = 0;
-    while (n != 6174 && n != 0 && steps < 10) {
-        int digits[4] = {0, 0, 0, 0};
-        for (int i = 0, t = n; i < 4; ++i, t /= 10) digits[i] = t % 10;
-        for (int i = 0; i < 4; ++i)
-            for (int j = i + 1; j < 4; ++j)
-                if (digits[j] > digits[i]) { int tmp = digits[i]; digits[i] = digits[j]; digits[j] = tmp; }
-        int desc = 0, asc = 0;
-        for (int i = 0; i < 4; ++i) { desc = desc * 10 + digits[i]; asc = asc * 10 + digits[3 - i]; }
-        n = desc - asc;
-        ++steps;
-    }
-    (void)steps;
-}
-
 extern "C" int verdant_vale();
 extern "C" void gentle_bridge();
 extern "C" void radiant_grove();
@@ -128,10 +95,8 @@ int main() {
     parity_count();
     rotate_point_quarter_turn();
     interleave_morton_3d();
-    run_length_encode_text();
     compute_frequency_distribution();
     detect_perfect_number();
-    iterate_kaprekar_routine();
     gentle_bridge();
     radiant_grove();
     bright_vale();
